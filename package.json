@@ -1,0 +1,61 @@
+{
+  "name": "@xdrokra/pkg-tree",
+  "version": "0.1.0",
+  "description": "A Mason-style terminal UI to browse, update and audit the npm packages of a project",
+  "keywords": [
+    "npm",
+    "pnpm",
+    "yarn",
+    "bun",
+    "tui",
+    "cli",
+    "terminal",
+    "package-manager",
+    "dependencies",
+    "outdated",
+    "audit",
+    "vim"
+  ],
+  "homepage": "https://github.com/xDrokra/pkg-tree#readme",
+  "bugs": "https://github.com/xDrokra/pkg-tree/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xDrokra/pkg-tree.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pkg-tree": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.tsx",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "cross-spawn": "^8.0.0",
+    "ink": "^8.0.0",
+    "react": "^19.3.1",
+    "semver": "^7.8.6"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/semver": "^7.8.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
